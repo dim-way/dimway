@@ -1,0 +1,72 @@
+media:
+  input: assets
+  output: /assets
+
+content:
+  - name: site-settings
+    label: Настройки и тексты сайта
+    type: file
+    path: data/settings.json
+    fields:
+      - name: siteTitle
+        label: Название сайта
+        type: string
+      - name: eyebrow
+        label: Надпись над заголовком
+        type: string
+      - name: headline
+        label: Главный заголовок
+        type: text
+      - name: intro
+        label: Приветствие
+        type: text
+      - name: aboutTitle
+        label: Заголовок «Обо мне»
+        type: string
+      - name: aboutText
+        label: Текст «Обо мне»
+        type: rich-text
+      - name: workTitle
+        label: Карточка — работа
+        type: string
+      - name: workText
+        label: Описание — работа
+        type: text
+      - name: depthTitle
+        label: Карточка — глубина
+        type: string
+      - name: depthText
+        label: Описание — глубина
+        type: text
+      - name: movementTitle
+        label: Карточка — движение
+        type: string
+      - name: movementText
+        label: Описание — движение
+        type: text
+      - name: footerText
+        label: Подпись внизу сайта
+        type: string
+  - name: notes
+    label: Публичные заметки
+    type: file
+    path: data/notes.json
+    list: true
+    fields:
+      - name: title
+        label: Заголовок
+        type: string
+        required: true
+      - name: date
+        label: Дата
+        type: date
+      - name: body
+        label: Текст заметки
+        type: rich-text
+      - name: tag
+        label: Тема
+        type: string
+
+settings:
+  content:
+    merge: true

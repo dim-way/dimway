@@ -1,2 +1,11 @@
 # dimway
-My personal digital universe
+
+Личный статический сайт для GitHub Pages.
+
+## Публикация
+В репозитории открой Settings → Pages → Deploy from a branch → main → /(root).
+
+## Панель управления
+Открой https://app.pagescms.org/, войди через GitHub и выбери этот репозиторий. Файл `.pages.yml` описывает редактируемые поля.
+
+Публичные заметки находятся в `data/notes.json`. Не добавляй сюда личные или конфиденциальные записи: репозиторий публичный.
