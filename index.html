@@ -19,13 +19,9 @@
   --section-spacing: 90px;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -61,9 +57,7 @@ header {
   font-weight: 650;
 }
 
-.logo span {
-  color: var(--accent);
-}
+.logo span { color: var(--accent); }
 
 nav {
   display: flex;
@@ -72,9 +66,7 @@ nav {
   font-size: 13px;
 }
 
-nav a:hover {
-  color: var(--text);
-}
+nav a:hover { color: var(--text); }
 
 .hero {
   min-height: 610px;
@@ -137,6 +129,10 @@ h1 {
 section {
   padding: var(--section-spacing) 0;
   border-top: 1px solid #ffffff12;
+}
+
+section[hidden] {
+  display: none !important;
 }
 
 .section-head {
@@ -247,17 +243,11 @@ footer {
     opacity: .5;
   }
 
-  .hero {
-    min-height: 560px;
-  }
+  .hero { min-height: 560px; }
 
-  .cards {
-    grid-template-columns: 1fr;
-  }
+  .cards { grid-template-columns: 1fr; }
 
-  .notes {
-    grid-template-columns: 1fr;
-  }
+  .notes { grid-template-columns: 1fr; }
 
   section {
     padding: calc(var(--section-spacing) * .72) 0;
@@ -280,7 +270,7 @@ footer {
 
 <main>
 
-<section class="hero" style="border:0">
+<section class="hero" data-section="hero" style="border:0">
   <div class="orb"></div>
   <div class="kicker" id="eyebrow">DIGITAL SPACE / 001</div>
   <h1 id="headline">Место, где я
@@ -288,7 +278,7 @@ footer {
   <p class="lead" id="intro"></p>
 </section>
 
-<section id="about">
+<section id="about" data-section="about">
   <div class="section-head">
     <span class="num">01 /</span>
     <h2 id="aboutTitle">Немного обо мне</h2>
@@ -296,7 +286,7 @@ footer {
   <p class="about" id="aboutText"></p>
 </section>
 
-<section id="sides">
+<section id="sides" data-section="sides">
   <div class="section-head">
     <span class="num">02 /</span>
     <h2>Мои стороны</h2>
@@ -323,7 +313,7 @@ footer {
   </div>
 </section>
 
-<section id="notes">
+<section id="notes" data-section="notes">
   <div class="section-head">
     <span class="num">03 /</span>
     <h2>Заметки</h2>
@@ -346,7 +336,9 @@ const defaultDesign = {
   accent: "#c5a77b",
   text: "#e9e7e2",
   width: "1080",
-  spacing: "90"
+  spacing: "90",
+  order: ["hero", "about", "sides", "notes"],
+  hidden: []
 };
 
 const contentIds = [
@@ -381,6 +373,42 @@ function validColor(value, fallback) {
       : fallback;
 }
 
+function applyLayout(design) {
+  const main = document.querySelector("main");
+  const allowed = ["hero", "about", "sides", "notes"];
+
+  const order = Array.isArray(design.order)
+    ? design.order.filter(id => allowed.includes(id))
+    : [];
+
+  const finalOrder = [
+    ...order,
+    ...allowed.filter(id => !order.includes(id))
+  ];
+
+  finalOrder.forEach(id => {
+    const section = main.querySelector(
+      `[data-section="${id}"]`
+    );
+
+    if (section) main.appendChild(section);
+  });
+
+  const hidden = Array.isArray(design.hidden)
+    ? design.hidden
+    : [];
+
+  allowed.forEach(id => {
+    const section = main.querySelector(
+      `[data-section="${id}"]`
+    );
+
+    if (section) {
+      section.hidden = hidden.includes(id);
+    }
+  });
+}
+
 function applyDesign(design) {
   const root = document.documentElement;
 
@@ -399,6 +427,8 @@ function applyDesign(design) {
   root.style.setProperty("--text", text);
   root.style.setProperty("--content-width", width + "px");
   root.style.setProperty("--section-spacing", spacing + "px");
+
+  applyLayout(design);
 
   document.querySelector('meta[name="theme-color"]')
     .setAttribute("content", bg);
