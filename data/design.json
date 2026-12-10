@@ -5,12 +5,10 @@
   "width": "1080",
   "spacing": "90",
   "order": [
-    "sides",
     "hero",
     "about",
+    "sides",
     "notes"
   ],
-  "hidden": [
-    "sides"
-  ]
+  "hidden": []
 }
