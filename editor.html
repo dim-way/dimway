@@ -1,1 +1,129 @@
 
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dimway — редактор</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#111214;color:#e9e7e2;font:15px/1.5 system-ui,sans-serif}
+header{padding:22px 5%;border-bottom:1px solid #303238;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;letter-spacing:4px}.logo span{color:#c5a77b}
+main{max-width:1100px;margin:35px auto;padding:0 20px}
+h1{font-size:30px;font-weight:500;margin:0 0 8px}
+.sub{color:#999;margin-bottom:28px}
+.layout{display:grid;grid-template-columns:320px 1fr;gap:22px}
+.panel,.preview{background:#191b1f;border:1px solid #303238;border-radius:10px;padding:20px}
+h2{font-size:17px;font-weight:500;margin:0 0 18px}
+label{display:block;color:#aaa;font-size:13px;margin:16px 0 6px}
+input,select{width:100%;background:#111214;color:#eee;border:1px solid #41434a;border-radius:6px;padding:10px}
+input[type=color]{height:42px;padding:4px}
+button{background:#c5a77b;color:#171717;border:0;border-radius:6px;padding:11px 15px;cursor:pointer;font-weight:600}
+button.secondary{background:#303238;color:#eee}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.preview iframe{width:100%;height:650px;border:1px solid #303238;border-radius:6px;background:#111214}
+.note{font-size:12px;color:#999;margin-top:12px}
+@media(max-width:750px){.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">dim<span>way</span></div>
+  <div style="color:#999;font-size:13px">VISUAL EDITOR / 001</div>
+</header>
+
+<main>
+  <h1>Конструктор dimway</h1>
+  <div class="sub">Настрой внешний вид своего цифрового пространства.</div>
+
+  <div class="layout">
+    <section class="panel">
+      <h2>Оформление</h2>
+
+      <label for="bg">Цвет фона</label>
+      <input id="bg" type="color" value="#111214">
+
+      <label for="accent">Акцентный цвет</label>
+      <input id="accent" type="color" value="#c5a77b">
+
+      <label for="text">Цвет текста</label>
+      <input id="text" type="color" value="#e9e7e2">
+
+      <label for="width">Ширина контента</label>
+      <select id="width">
+        <option value="900">Узкая</option>
+        <option value="1080" selected>Стандартная</option>
+        <option value="1250">Широкая</option>
+      </select>
+
+      <label for="spacing">Отступы между разделами</label>
+      <select id="spacing">
+        <option value="55">Компактные</option>
+        <option value="90" selected>Стандартные</option>
+        <option value="130">Свободные</option>
+      </select>
+
+      <div class="actions">
+        <button id="save">Скачать настройки</button>
+        <button class="secondary" id="reset">Сбросить</button>
+      </div>
+
+      <div class="note">
+        Настройки сохраняются в файл design.json.
+        После подключения к сайту они будут влиять на его оформление.
+      </div>
+    </section>
+
+    <section class="preview">
+      <h2>Предпросмотр сайта</h2>
+      <iframe src="./" title="Предпросмотр dimway"></iframe>
+      <div class="note">
+        Сейчас здесь показана опубликованная версия сайта.
+        Изменения подключим на следующем этапе.
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const defaults = {
+  bg:"#111214",
+  accent:"#c5a77b",
+  text:"#e9e7e2",
+  width:"1080",
+  spacing:"90"
+};
+
+const ids = Object.keys(defaults);
+
+function getSettings(){
+  const result = {};
+  ids.forEach(id => result[id] = document.getElementById(id).value);
+  return result;
+}
+
+document.getElementById("save").addEventListener("click",()=>{
+  const data = getSettings();
+  const file = new Blob(
+    [JSON.stringify(data,null,2)],
+    {type:"application/json"}
+  );
+  const url = URL.createObjectURL(file);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "design.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+document.getElementById("reset").addEventListener("click",()=>{
+  ids.forEach(id=>{
+    document.getElementById(id).value = defaults[id];
+  });
+});
+</script>
+</body>
+</html>
+
