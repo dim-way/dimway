@@ -68,6 +68,10 @@ nav {
 
 nav a:hover { color: var(--text); }
 
+nav a[hidden] {
+  display: none !important;
+}
+
 .hero {
   min-height: 610px;
   display: grid;
@@ -391,13 +395,16 @@ function applyLayout(design) {
       `[data-section="${id}"]`
     );
 
-    if (section) main.appendChild(section);
+    if (section) {
+      main.appendChild(section);
+    }
   });
 
   const hidden = Array.isArray(design.hidden)
     ? design.hidden
     : [];
 
+  // Скрываем или показываем сами разделы
   allowed.forEach(id => {
     const section = main.querySelector(
       `[data-section="${id}"]`
@@ -406,6 +413,12 @@ function applyLayout(design) {
     if (section) {
       section.hidden = hidden.includes(id);
     }
+  });
+
+  // Скрываем ссылки меню для скрытых разделов
+  document.querySelectorAll("nav a").forEach(link => {
+    const id = link.getAttribute("href").replace("#", "");
+    link.hidden = hidden.includes(id);
   });
 }
 
